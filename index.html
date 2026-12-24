@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тілектер шыршасы</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(160deg,#061c19,#123d30,#061c19);
+ color:white;text-align:center;min-height:100vh;
+}
+h1{font-size:34px;color:#ffe6a0;margin-top:35px}
+p{color:#f8e9c8}
+.tree{font-size:170px;margin:10px auto}
+button{
+ background:#d8ad55;color:#173328;border:0;
+ padding:14px 28px;border-radius:30px;
+ font-size:17px;font-weight:bold;cursor:pointer;
+}
+.box{
+ display:none;background:white;color:#18372c;
+ max-width:400px;margin:25px auto;padding:25px;
+ border-radius:18px;
+}
+input,textarea{
+ width:100%;padding:12px;margin:10px 0;
+ border:1px solid #ccc;border-radius:9px;font-size:16px;
+}
+textarea{height:100px}
+footer{padding:30px;color:#d9cba8}
+</style>
+</head>
+<body>
+<h1>🎄 Тілектер шыршасы 🎄</h1>
+<p>Жаңа жылда жүректен шыққан тілегіңізді қалдырыңыз!</p>
+<div class="tree">🎄</div>
+<button onclick="showForm()">✨ Тілек қалдыру</button>
+
+<div class="box" id="form">
+<h2>Жылы тілегіңізді жазыңыз ❤️</h2>
+<input id="name" placeholder="Атыңыз">
+<input id="to" placeholder="Кімге арналған?">
+<textarea id="wish" placeholder="Сіздің тілегіңіз..."></textarea>
+<button onclick="sendWish()">Жіберу ❤️</button>
+<p id="message"></p>
+</div>
+
+<footer>Ізгі тілекпен ❤️</footer>
+
+<script>
+function showForm(){
+ document.getElementById('form').style.display='block';
+}
+function sendWish(){
+ let n=document.getElementById('name').value.trim();
+ let t=document.getElementById('to').value.trim();
+ let w=document.getElementById('wish').value.trim();
+ if(!n||!t||!w){
+ alert('Барлық жолды толтырыңыз!');
+ return;
+ }
+ document.getElementById('message').innerText=
+ 'Тілегіңіз қабылданды! ❤️';
+}
+</script>
+</body>
+</html>
